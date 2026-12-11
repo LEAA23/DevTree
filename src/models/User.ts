@@ -1,4 +1,5 @@
 import mongoose, { Schema } from "mongoose";
+import { UserI } from "../types";
 
 const userSquema = new Schema({
     name: {
@@ -19,6 +20,6 @@ const userSquema = new Schema({
     }
 });
 
-const User = mongoose.model("User", userSquema);
+const User = mongoose.model<UserI>("User", userSquema);
 
 export default User;
