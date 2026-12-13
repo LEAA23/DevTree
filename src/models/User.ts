@@ -6,12 +6,19 @@ const userSquema = new Schema({
         type: String,
         require: true,
         trim: true,
+        lowerCase: true
+    },
+    handle: {
+        type: String,
+        require: true,
+        trim: true
     },
     email: {
         type: String,
         require: true,
         trim: true,
-        unique: true
+        unique: true,
+        lowerCase: true
     },
     password: {
         type: String,

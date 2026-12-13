@@ -1,10 +1,11 @@
 import { Request, Response } from "express";
+import slug from "slug";
 import User from "../models/User";
 import { hashPassword } from "../utils/auth";
 
 export class AuthController {
     static register = async( req: Request, res: Response ) => {
-        const { name, email, password } = req.body;
+        const { name, email, password, handle } = req.body;
         try {
             const userExists = await User.findOne( { email: req.body.email } );
             if(userExists) {
@@ -15,16 +16,26 @@ export class AuthController {
 
             //Hasheamos el password del usaurio
             const hashedPassword = await hashPassword( password );
+
+            //Creamos el handle unico para el usuario
+            const generatedHandle = slug( handle, "_" );
+            const userHasHandle = await User.findOne({ handle: generatedHandle });
+            if(userHasHandle) {
+                const error = new Error("Nombre de usuario no disponible");
+                return res.status(409).json( { error: error.message } );
+            }
     
             await User.create({
                 name,
+                handle: generatedHandle,
                 email,
                 password: hashedPassword
             });
             return res.status(201).send("Usuario creado correctamente");
             
         } catch (error) {
-            return res.status(500).json({ error })
+            console.log(error)
+            return res.status(500).json({ error: "Error interno del sevidor" })
         }
     }
 }
