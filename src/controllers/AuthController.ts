@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 import slug from "slug";
 import User from "../models/User";
-import { hashPassword } from "../utils/auth";
+import { comparePassword, hashPassword } from "../utils/auth";
 
 export class AuthController {
     static register = async( req: Request, res: Response ) => {
@@ -36,6 +36,28 @@ export class AuthController {
         } catch (error) {
             console.log(error)
             return res.status(500).json({ error: "Error interno del sevidor" })
+        }
+    }
+
+    static login = async(req: Request, res: Response) => {
+        const { email, password } = req.body;
+        try {
+            const userExists = await User.findOne({ email });
+            if(!userExists) {
+                const error = new Error("El usuario no existe");
+                return res.status(404).json( { error: error.message } );
+            }
+
+            //Si el usuario existe entonces comprobamos que el password sea el mismo que el almacenado
+            const isPasswordCorrect = await comparePassword( password, userExists.password );
+            if(!isPasswordCorrect) {
+                const error = new Error("El password es incorrecto");
+                return res.status(400).json({ error: error.message });
+            }
+
+
+        } catch (error) {
+            return res.status(500).json({ error: "Error interno del servidor" });
         }
     }
 }
