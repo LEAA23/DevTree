@@ -4,7 +4,15 @@ import ErrorMessage from "../../components/ErrorMessage";
 
 const RegisterView = () => {
 
-  const { register, handleSubmit, watch, formState: { errors }  } = useForm();
+  const initialValues = {
+    name: "",
+    handle: "",
+    email: "",
+    password: "",
+    password_confirmation: ""
+  }
+
+  const { register, handleSubmit, watch, formState: { errors }  } = useForm( { defaultValues: initialValues } );
 
   const handleCreateAccount = () => {
   }
@@ -29,7 +37,7 @@ const RegisterView = () => {
               })}
             />
             {errors.name && (
-              <ErrorMessage>{String(errors.name.message)}</ErrorMessage>
+              <ErrorMessage>{errors.name.message}</ErrorMessage>
             )}
         </div>
         <div className="grid grid-cols-1 space-y-3">
@@ -48,7 +56,7 @@ const RegisterView = () => {
               })}
             />
             {errors.email && (
-              <ErrorMessage>{String(errors.email.message)}</ErrorMessage>
+              <ErrorMessage>{errors.email.message}</ErrorMessage>
             )}
         </div>
         <div className="grid grid-cols-1 space-y-3">
@@ -63,7 +71,7 @@ const RegisterView = () => {
               })}
             />
             {errors.handle && (
-              <ErrorMessage>{String(errors.handle.message)}</ErrorMessage>
+              <ErrorMessage>{errors.handle.message}</ErrorMessage>
             )}
         </div>
         <div className="grid grid-cols-1 space-y-3">
@@ -74,11 +82,15 @@ const RegisterView = () => {
               placeholder="Password de Registro"
               className="bg-slate-100 border-none p-3 rounded-lg placeholder-slate-400"
               {...register("password", {
-                required: "El password es obligatorio"
+                required: "El password es obligatorio",
+                minLength:{
+                  value: 8,
+                  message: "El password debe tener al menos 8 caracteres"
+                }
               })}
             />
             {errors.password && (
-              <ErrorMessage>{String(errors.password.message)}</ErrorMessage>
+              <ErrorMessage>{errors.password.message}</ErrorMessage>
             )}
         </div>
 
@@ -94,7 +106,7 @@ const RegisterView = () => {
               })}
             />
             {errors.password_confirmation && (
-              <ErrorMessage>{String(errors.password_confirmation.message)}</ErrorMessage>
+              <ErrorMessage>{errors.password_confirmation.message}</ErrorMessage>
             )}
         </div>
 
