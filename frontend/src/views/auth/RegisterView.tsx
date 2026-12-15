@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import {useForm} from "react-hook-form"
 import ErrorMessage from "../../components/ErrorMessage";
+import type { RegisterForm } from "../../types";
 
 const RegisterView = () => {
 
@@ -12,9 +13,12 @@ const RegisterView = () => {
     password_confirmation: ""
   }
 
-  const { register, handleSubmit, watch, formState: { errors }  } = useForm( { defaultValues: initialValues } );
+  const { register, handleSubmit, watch, formState: { errors }  } = useForm<RegisterForm>( { defaultValues: initialValues } );
+  
+  const password = watch("password")
 
-  const handleCreateAccount = () => {
+  const handleCreateAccount =  (formData: RegisterForm) => {
+    console.log(formData)
   }
 
   return (
@@ -102,7 +106,8 @@ const RegisterView = () => {
               placeholder="Repetir Password"
               className="bg-slate-100 border-none p-3 rounded-lg placeholder-slate-400"
               {...register("password_confirmation", {
-                required: "Escribe otra vez tu password"
+                required: "Escribe otra vez tu password",
+                validate: (value) => value === password || "Los passwords no son iguales"
               })}
             />
             {errors.password_confirmation && (
