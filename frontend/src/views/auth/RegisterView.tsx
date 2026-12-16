@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import {useForm} from "react-hook-form"
 import ErrorMessage from "../../components/ErrorMessage";
 import type { RegisterForm } from "../../types";
+import axios from "axios";
 
 const RegisterView = () => {
 
@@ -17,8 +18,14 @@ const RegisterView = () => {
   
   const password = watch("password")
 
-  const handleCreateAccount =  (formData: RegisterForm) => {
-    console.log(formData)
+  const handleCreateAccount =  async(formData: RegisterForm) => {
+    try {
+      const message = await axios.post(`${import.meta.env.VITE_BACKEND_URL}/auth/register`, formData);
+      console.log(message)
+      
+    } catch (error) {
+      console.log(error);
+    }
   }
 
   return (
