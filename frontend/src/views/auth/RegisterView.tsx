@@ -2,7 +2,9 @@ import { Link } from "react-router-dom";
 import {useForm} from "react-hook-form"
 import ErrorMessage from "../../components/ErrorMessage";
 import type { RegisterForm } from "../../types";
-import axios from "axios";
+import { isAxiosError } from "axios";
+import { toast } from "react-toastify";
+import api from "../../lib/axios";
 
 const RegisterView = () => {
 
@@ -14,17 +16,20 @@ const RegisterView = () => {
     password_confirmation: ""
   }
 
-  const { register, handleSubmit, watch, formState: { errors }  } = useForm<RegisterForm>( { defaultValues: initialValues } );
+  const { register,reset, handleSubmit, watch, formState: { errors }  } = useForm<RegisterForm>( { defaultValues: initialValues } );
   
   const password = watch("password")
 
   const handleCreateAccount =  async(formData: RegisterForm) => {
     try {
-      const message = await axios.post(`${import.meta.env.VITE_BACKEND_URL}/auth/register`, formData);
-      console.log(message)
+      const message = await api.post("/auth/register", formData);
+      toast.success(message.data);
+      reset();
       
     } catch (error) {
-      console.log(error);
+      if(isAxiosError(error) && error.response) {
+        toast.error( error.response.data.error )
+      }
     }
   }
 
