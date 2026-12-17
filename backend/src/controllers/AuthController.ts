@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 import slug from "slug";
 import User from "../models/User";
-import { comparePassword, hashPassword } from "../utils/auth";
+import { comparePassword, generateJWT, hashPassword } from "../utils/auth";
 
 export class AuthController {
     static register = async( req: Request, res: Response ) => {
@@ -55,7 +55,19 @@ export class AuthController {
                 return res.status(400).json({ error: error.message });
             }
 
+            //Generamos el jwt para autenticar al usuaurio
+            const jwtPayload = {
+                name: userExists.name,
+                handle: userExists.handle,
+                email: userExists.email,
+                password: userExists.password
+            }
+            const token = generateJWT( jwtPayload );
+            
+            return res.status(200).json( { id: userExists._id } );
+
         } catch (error) {
+            console.log(error)
             return res.status(500).json({ error: "Error interno del servidor" });
         }
     }
