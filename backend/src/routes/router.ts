@@ -2,6 +2,7 @@ import { body } from "express-validator";
 import { Router } from "express";
 import { AuthController } from "../controllers/AuthController";
 import { handleInputErrors } from "../middlewares/handleInputErrors";
+import { isAuth } from "../middlewares/isAuth";
 
 const router = Router();
 
@@ -19,6 +20,12 @@ router.post("/auth/login",
     body("password").notEmpty().trim().withMessage("El password es obligatorio"),
     handleInputErrors,
     AuthController.login
+);
+
+router.get("/user",
+    isAuth,
+    handleInputErrors,
+    AuthController.getUser
 )
 
 export default router;

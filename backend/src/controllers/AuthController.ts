@@ -56,19 +56,21 @@ export class AuthController {
             }
 
             //Generamos el jwt para autenticar al usuaurio
-            const jwtPayload = {
-                name: userExists.name,
-                handle: userExists.handle,
-                email: userExists.email,
-                password: userExists.password
-            }
-            const token = generateJWT( jwtPayload );
+            const token = generateJWT( { id: userExists._id } );
             
-            return res.status(200).json( { id: userExists._id } );
+            return res.status(200).json( { token } );
 
         } catch (error) {
             console.log(error)
             return res.status(500).json({ error: "Error interno del servidor" });
+        }
+    }
+
+    static getUser = async(req: Request, res: Response) => {
+        try {
+            return res.status(200).json({ user: req.user });
+        } catch (error) {
+            return res.status(500).json( { error: "Error interno del servidor" } );
         }
     }
 }
