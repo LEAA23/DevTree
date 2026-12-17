@@ -1,5 +1,6 @@
 import type z from "zod";
-import { RegisterFormSchema } from "../schemas";
+import { LoginFormSchema, RegisterFormSchema } from "../schemas";
 
 
 export type RegisterForm = z.infer<typeof RegisterFormSchema>;
+export type LoginForm = z.infer< typeof LoginFormSchema >;
