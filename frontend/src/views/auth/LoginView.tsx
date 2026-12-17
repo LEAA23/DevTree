@@ -1,7 +1,10 @@
 import { useForm } from "react-hook-form";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import ErrorMessage from "../../components/ErrorMessage";
 import type { LoginForm } from "../../types";
+import api from "../../lib/axios";
+import { toast } from "react-toastify";
+import { isAxiosError } from "axios";
 
 const LoginView = () => {
   const initialValues = {
@@ -10,8 +13,18 @@ const LoginView = () => {
   }
   const { register, handleSubmit, formState: { errors } } = useForm({ defaultValues: initialValues });
 
-  const handleLogin = ( formData : LoginForm ) => {
+  const navigate = useNavigate();
 
+  const handleLogin = async( formData : LoginForm ) => {
+    try {
+      const token = await api.post("/auth/login", formData);
+      localStorage.setItem("AUTH_TOKEN", token.data.token);
+      navigate("/")
+    } catch (error) {
+      if( isAxiosError(error) && error.response ) {
+        toast.error( error.response.data.error );
+      }
+    }
   }
 
   return (
