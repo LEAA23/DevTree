@@ -4,4 +4,5 @@ export interface UserI {
     handle:string;
     email: string;
     password: string;
+    description: string;
 }

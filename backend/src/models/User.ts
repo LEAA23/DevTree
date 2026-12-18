@@ -20,6 +20,11 @@ const userSquema = new Schema({
         unique: true,
         lowerCase: true
     },
+    description: {
+        type: String,
+        trim: true,
+        default: ""
+    },
     password: {
         type: String,
         require: true,
