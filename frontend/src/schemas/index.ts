@@ -1,5 +1,11 @@
 import z from "zod";
 
+export const UserSchema = z.object({
+    _id: z.string(),
+    name: z.string(),
+    handle: z.string(),
+    email: z.string()
+});
 
 export const RegisterFormSchema = z.object({
     name: z.string(),

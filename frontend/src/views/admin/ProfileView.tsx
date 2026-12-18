@@ -1,8 +1,14 @@
+import { useQuery } from "@tanstack/react-query"
+import type{ User } from "../../types";
 
 
 export default function ProfileView() {
 
-    return (
+    const {data} = useQuery<User>({
+        queryKey: ["user"]
+    });
+
+    if(data) return (
         <form 
             className="bg-white p-10 rounded-lg space-y-5"
             onSubmit={() => {}}
@@ -11,11 +17,12 @@ export default function ProfileView() {
             <div className="grid grid-cols-1 gap-2">
                 <label
                     htmlFor="handle"
-                >Handle:</label>
+                >Handle</label>
                 <input
                     type="text"
                     className="border-none bg-slate-100 rounded-lg p-2"
                     placeholder="handle o Nombre de Usuario"
+                    defaultValue={data.handle}
                 />
             </div>
 
