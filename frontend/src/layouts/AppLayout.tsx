@@ -1,18 +1,20 @@
-import { Link, Outlet } from "react-router-dom";
+import { Link, Navigate, Outlet } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
 import NavigationTabs from "../components/NavigationTabs";
 import { useQuery } from "@tanstack/react-query";
 import { getUser } from "../api/devTreeAPI";
 
 export default function AppLayout() {
-
     const { data, isError, isLoading } = useQuery({
         queryKey: ["user"],
         queryFn: getUser,
         retry: false
     });
 
-    console.log(data)
+    if(isLoading) return "Cargando...";
+    if(isError) {
+        return <Navigate to="/auth/login"/>
+    }
 
     if(data) return (
         <>

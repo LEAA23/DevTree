@@ -19,7 +19,7 @@ const LoginView = () => {
     try {
       const token = await api.post("/auth/login", formData);
       localStorage.setItem("AUTH_TOKEN", token.data.token);
-      navigate("/")
+      navigate("/admin");
     } catch (error) {
       if( isAxiosError(error) && error.response ) {
         toast.error( error.response.data.error );
