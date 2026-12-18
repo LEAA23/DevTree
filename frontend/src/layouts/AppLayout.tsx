@@ -1,13 +1,10 @@
-import { Link, Outlet, useNavigate } from "react-router-dom";
+import { Link, Outlet } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
 import NavigationTabs from "../components/NavigationTabs";
 import { useQuery } from "@tanstack/react-query";
+import { getUser } from "../api/devTreeAPI";
 
 export default function AppLayout() {
-
-    const getUser = () => {
-
-    }
 
     const { data, isError, isLoading } = useQuery({
         queryKey: ["user"],
@@ -15,7 +12,9 @@ export default function AppLayout() {
         retry: false
     });
 
-    return (
+    console.log(data)
+
+    if(data) return (
         <>
             <header className="bg-slate-800 py-5">
                 <div className="mx-auto max-w-5xl flex flex-col md:flex-row items-center md:justify-between">
