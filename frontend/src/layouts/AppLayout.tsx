@@ -1,9 +1,19 @@
-import { Link, Outlet } from "react-router-dom";
+import { Link, Outlet, useNavigate } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
 import NavigationTabs from "../components/NavigationTabs";
+import { useQuery } from "@tanstack/react-query";
 
 export default function AppLayout() {
 
+    const getUser = () => {
+
+    }
+
+    const { data, isError, isLoading } = useQuery({
+        queryKey: ["user"],
+        queryFn: getUser,
+        retry: false
+    });
 
     return (
         <>
