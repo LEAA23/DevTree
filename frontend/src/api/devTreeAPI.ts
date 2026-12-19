@@ -1,6 +1,5 @@
 import { isAxiosError } from "axios";
 import api from "../lib/axios";
-import { toast } from "react-toastify";
 import { UserSchema } from "../schemas";
 import type { UpdateUserForm } from "../types";
 
@@ -13,7 +12,7 @@ export const getUser = async() => {
         }
     } catch (error) {
         if( isAxiosError(error) && error.response ) {
-            toast.error(error.response.data.error);
+            throw new Error( error.response.data.error );
         }
     }
 }
@@ -24,7 +23,7 @@ export const updateUser = async( formData: UpdateUserForm ) => {
         return data;
     } catch (error) {
         if( isAxiosError(error) && error.response ) {
-            toast.error( error.response.data.error );
+            throw new Error( error.response.data.error );
         }
     }
 }
