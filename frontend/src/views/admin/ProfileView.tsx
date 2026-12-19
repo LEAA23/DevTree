@@ -1,7 +1,7 @@
 import { useQueryClient } from "@tanstack/react-query"
 import { useForm } from "react-hook-form";
 import ErrorMessage from "../../components/ErrorMessage";
-import type { User } from "../../types";
+import type { UpdateUserForm, User } from "../../types";
 
 
 export default function ProfileView() {
@@ -15,8 +15,8 @@ export default function ProfileView() {
         description: data.description
     }});
 
-    const handleUpdate = () => {
-
+    const handleUpdate = (formData : UpdateUserForm) => {
+        console.log(formData)
     }
 
     if(data) return (
