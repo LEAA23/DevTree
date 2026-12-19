@@ -1,18 +1,18 @@
-import { useQuery } from "@tanstack/react-query"
-import type{ User } from "../../types";
+import { useQueryClient } from "@tanstack/react-query"
 import { useForm } from "react-hook-form";
 import ErrorMessage from "../../components/ErrorMessage";
+import type { User } from "../../types";
 
 
 export default function ProfileView() {
 
-    const {data} = useQuery<User>({
-        queryKey: ["user"]
-    });
+    const queryClient = useQueryClient();
+
+    const data = queryClient.getQueryData<User>(["user"])!;
 
     const { register, handleSubmit, formState: { errors } } = useForm({ defaultValues: {
-        handle: data?.handle,
-        description: data?.description
+        handle: data.handle,
+        description: data.description
     }});
 
     const handleUpdate = () => {
