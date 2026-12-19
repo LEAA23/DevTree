@@ -1,5 +1,6 @@
+import { Document } from "mongoose";
 
-export interface UserI {
+export interface UserI extends Document {
     name: string;
     handle:string;
     email: string;

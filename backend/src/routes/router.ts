@@ -28,4 +28,12 @@ router.get("/user",
     AuthController.getUser
 )
 
+router.patch("/user",
+    isAuth,
+    body("handle").notEmpty().trim().withMessage("El handle es obligatorio"),
+    body("description").notEmpty().trim().withMessage("La descripción es obligatoria"),
+    handleInputErrors,
+    AuthController.updateUser
+)
+
 export default router;

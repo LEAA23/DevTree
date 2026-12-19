@@ -1,7 +1,10 @@
-import { useQueryClient } from "@tanstack/react-query"
+import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useForm } from "react-hook-form";
 import ErrorMessage from "../../components/ErrorMessage";
 import type { UpdateUserForm, User } from "../../types";
+import { isAxiosError } from "axios";
+import { toast } from "react-toastify";
+import { updateUser } from "../../api/devTreeAPI";
 
 
 export default function ProfileView() {
@@ -15,8 +18,16 @@ export default function ProfileView() {
         description: data.description
     }});
 
+    const handleUpdateMutation = useMutation({
+        mutationFn: updateUser,
+        onSuccess: (data) => {
+            queryClient.invalidateQueries({ queryKey: ["user"] });
+            toast.success(data)
+        }
+    });
+
     const handleUpdate = (formData : UpdateUserForm) => {
-        console.log(formData)
+        handleUpdateMutation.mutate( formData )
     }
 
     if(data) return (

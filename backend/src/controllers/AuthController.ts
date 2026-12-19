@@ -73,4 +73,24 @@ export class AuthController {
             return res.status(500).json( { error: "Error interno del servidor" } );
         }
     }
+
+    static updateUser = async( req: Request, res: Response ) => {
+        const { description } = req.body;
+
+        const handle = slug(req.body.handle, "_");
+        const handleExists = await User.findOne({ handle });
+        if(handleExists && req.user!.email !== handleExists.email ) {
+            const error = new Error("Nombre de usuario no disponible");
+            return res.status(409).json( { error: error.message } );
+        }
+
+        try {
+            req.user!.handle = handle;
+            req.user!.description = description;
+            await req.user!.save();
+            return res.status(200).send("Actualizado correctamente");
+        } catch (error) {
+            return res.status(500).json( { error: "Error interno del servidor" } );
+        }
+    }
 }
