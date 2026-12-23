@@ -36,4 +36,9 @@ router.patch("/user",
     AuthController.updateUser
 )
 
+router.post("/user/image", 
+    isAuth,
+    AuthController.uploadImage
+)
+
 export default router;

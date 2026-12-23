@@ -1,7 +1,11 @@
 import { Request, Response } from "express";
+import formidable from "formidable";
 import slug from "slug";
 import User from "../models/User";
 import { comparePassword, generateJWT, hashPassword } from "../utils/auth";
+import s3 from "../config/s3Client";
+import s3Client from "../config/s3Client";
+import { PutObjectCommand } from "@aws-sdk/client-s3";
 
 export class AuthController {
     static register = async( req: Request, res: Response ) => {
@@ -89,6 +93,25 @@ export class AuthController {
             req.user!.description = description;
             await req.user!.save();
             return res.status(200).send("Actualizado correctamente");
+        } catch (error) {
+            return res.status(500).json( { error: "Error interno del servidor" } );
+        }
+    }
+
+    static uploadImage = async( req: Request, res: Response ) => {
+        const form = formidable({ multiples: false });
+        try {
+            const file = form.parse(req, async(error, fields, files) => {
+                await s3Client.send(
+                    new PutObjectCommand({
+                        Bucket: process.env.AWS_BUCKET!,
+                        Key: files.file?.[0].filepath,
+                        Body: files.file?.[0].filepath,
+                        ContentType: files.file?.[0].mimetype!
+                    })
+                )
+            });
+            
         } catch (error) {
             return res.status(500).json( { error: "Error interno del servidor" } );
         }
