@@ -118,7 +118,11 @@ export class AuthController {
                             Body: processedImage,
                             ContentType: "image/webp"
                         })
-                    )
+                    );
+
+                    //Guardamos el path de la imagen en la base de datos
+                    req.user!.profileImage = key.split("/")[2];
+                    await req.user?.save();
 
                     return res.status(200).send("La imagen se subió correctamnete");
 

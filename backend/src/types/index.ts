@@ -6,4 +6,5 @@ export interface UserI extends Document {
     email: string;
     password: string;
     description: string;
+    profileImage: string;
 }
