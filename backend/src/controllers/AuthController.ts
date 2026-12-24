@@ -110,7 +110,7 @@ export class AuthController {
                     //Comprimimos la imagen
                     const processedImage = await compressImage( bufferImage );
                     const key = `user/images/${ Date.now() }-${ files.file?.[0].originalFilename?.split(".")[0] }.webp`;
-                    
+
                     await s3Client.send(
                         new PutObjectCommand({
                             Bucket: process.env.AWS_BUCKET!,
@@ -120,7 +120,11 @@ export class AuthController {
                         })
                     )
 
+                    return res.status(200).send("La imagen se subió correctamnete");
+
                 }
+
+                return res.status(409).send("Hubo un error al subir la imagen");
             });
             
         } catch (error) {
