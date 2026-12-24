@@ -1,11 +1,12 @@
 import { Request, Response } from "express";
+import fs from "node:fs";
 import formidable from "formidable";
 import slug from "slug";
 import User from "../models/User";
 import { comparePassword, generateJWT, hashPassword } from "../utils/auth";
-import s3 from "../config/s3Client";
 import s3Client from "../config/s3Client";
 import { PutObjectCommand } from "@aws-sdk/client-s3";
+import { compressImage } from "../utils/compressImage";
 
 export class AuthController {
     static register = async( req: Request, res: Response ) => {
@@ -102,14 +103,24 @@ export class AuthController {
         const form = formidable({ multiples: false });
         try {
             const file = form.parse(req, async(error, fields, files) => {
-                await s3Client.send(
-                    new PutObjectCommand({
-                        Bucket: process.env.AWS_BUCKET!,
-                        Key: files.file?.[0].filepath,
-                        Body: files.file?.[0].filepath,
-                        ContentType: files.file?.[0].mimetype!
-                    })
-                )
+
+                if( files.file?.[0].filepath ) {
+                    //Convetir un archivo persistente en un array de Buffers
+                    const bufferImage = fs.readFileSync( files.file?.[0].filepath );
+                    //Comprimimos la imagen
+                    const processedImage = await compressImage( bufferImage );
+                    const key = `user/images/${ Date.now() }-${ files.file?.[0].originalFilename?.split(".")[0] }.webp`;
+                    
+                    await s3Client.send(
+                        new PutObjectCommand({
+                            Bucket: process.env.AWS_BUCKET!,
+                            Key: key,
+                            Body: processedImage,
+                            ContentType: "image/webp"
+                        })
+                    )
+
+                }
             });
             
         } catch (error) {
