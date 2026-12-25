@@ -124,8 +124,7 @@ export class AuthController {
                     req.user!.profileImage = key.split("/")[2];
                     await req.user?.save();
 
-                    return res.status(200).send("La imagen se subió correctamnete");
-
+                    return res.status(200).json( { image: key } );
                 }
 
                 return res.status(409).send("Hubo un error al subir la imagen");
