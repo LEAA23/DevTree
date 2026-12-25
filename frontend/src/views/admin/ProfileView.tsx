@@ -3,7 +3,7 @@ import { useForm } from "react-hook-form";
 import ErrorMessage from "../../components/ErrorMessage";
 import type { UpdateUserForm, User } from "../../types";
 import { toast } from "react-toastify";
-import { updateUser } from "../../api/devTreeAPI";
+import { updateUser, uploadImage } from "../../api/devTreeAPI";
 
 
 export default function ProfileView() {
@@ -27,6 +27,25 @@ export default function ProfileView() {
             toast.success(data)
         }
     });
+
+    const handleChangeMutation = useMutation({
+        mutationFn: uploadImage,
+        onError: (error) => {
+            toast.error( error.message )
+        },
+        onSuccess: (data) => {
+            toast.success( "se subio" )
+        }
+    });
+
+    //Funcion para procesar la imagen que ha subido el usuario
+    const handleChange = ( e: React.ChangeEvent<HTMLInputElement, HTMLInputElement> ) => {
+        if(e.target.files) {
+            const formData = new FormData();
+            formData.append("file", e.target.files[0]);
+            handleChangeMutation.mutate( formData )
+        }
+    }
 
     const handleUpdate = (formData : UpdateUserForm) => {
         handleUpdateMutation.mutate( formData )
@@ -70,15 +89,15 @@ export default function ProfileView() {
 
             <div className="grid grid-cols-1 gap-2">
                 <label
-                    htmlFor="handle"
+                    htmlFor="file"
                 >Imagen:</label>
                 <input
                     id="image"
                     type="file"
-                    name="handle"
+                    name="file"
                     className="border-none bg-slate-100 rounded-lg p-2"
                     accept="image/*"
-                    onChange={ () => {} }
+                    onChange={ handleChange }
                 />
             </div>
 

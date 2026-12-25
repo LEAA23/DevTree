@@ -20,3 +20,7 @@ export const LoginFormSchema = z.object({
     email: z.string(),
     password: z.string()
 });
+
+export const UploadImageFormSchema = z.object({
+    image: z.string()
+});
