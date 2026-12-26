@@ -34,6 +34,7 @@ export default function ProfileView() {
             toast.error( error.message )
         },
         onSuccess: (img) => {
+            queryClient.invalidateQueries( { queryKey: ["user"] } );
             toast.success("Imagen subida correctamente");
         }
     });
