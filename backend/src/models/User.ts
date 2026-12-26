@@ -1,6 +1,5 @@
 import mongoose, { Schema } from "mongoose";
 import { UserI } from "../types";
-import { profile } from "node:console";
 
 const userSquema = new Schema({
     name: {

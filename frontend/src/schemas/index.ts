@@ -5,7 +5,8 @@ export const UserSchema = z.object({
     name: z.string(),
     handle: z.string(),
     email: z.string(),
-    description: z.string()
+    description: z.string(),
+    profileImage: z.string()
 });
 
 export const RegisterFormSchema = z.object({

@@ -5,8 +5,9 @@ import slug from "slug";
 import User from "../models/User";
 import { comparePassword, generateJWT, hashPassword } from "../utils/auth";
 import s3Client from "../config/s3Client";
-import { PutObjectCommand } from "@aws-sdk/client-s3";
+import { Bucket$, GetObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
 import { compressImage } from "../utils/compressImage";
+import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 
 export class AuthController {
     static register = async( req: Request, res: Response ) => {
@@ -110,6 +111,7 @@ export class AuthController {
                     //Comprimimos la imagen
                     const processedImage = await compressImage( bufferImage );
                     const key = `user/images/${ Date.now() }-${ files.file?.[0].originalFilename?.split(".")[0] }.webp`;
+                    const imageUrl = `https://${process.env.AWS_DISTRIBUTION_DOMAIN_NAME}/${key}`;
 
                     await s3Client.send(
                         new PutObjectCommand({
@@ -121,10 +123,10 @@ export class AuthController {
                     );
 
                     //Guardamos el path de la imagen en la base de datos
-                    req.user!.profileImage = key.split("/")[2];
+                    req.user!.profileImage = imageUrl;
                     await req.user?.save();
 
-                    return res.status(200).json( { image: key } );
+                    return res.status(200).json( { image: imageUrl } );
                 }
 
                 return res.status(409).send("Hubo un error al subir la imagen");
