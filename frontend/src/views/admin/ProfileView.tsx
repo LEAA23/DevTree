@@ -33,8 +33,14 @@ export default function ProfileView() {
         onError: (error) => {
             toast.error( error.message )
         },
-        onSuccess: (img) => {
-            queryClient.invalidateQueries( { queryKey: ["user"] } );
+        onSuccess: (data) => {
+            //Aplicamos optimistic queries para que sea mas rapido, ya que ya sabemos que la consulta va a tener exito en este punto
+            queryClient.setQueryData(["user"], (prevData : User) => {
+                return {
+                    ...prevData,
+                    profileImage: data?.image
+                }
+            })
             toast.success("Imagen subida correctamente");
         }
     });
