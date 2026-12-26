@@ -25,3 +25,10 @@ export const LoginFormSchema = z.object({
 export const UploadImageFormSchema = z.object({
     image: z.string()
 });
+
+export const SocialNetworkSchema = z.object({
+    id: z.string(),
+    name: z.string(),
+    url: z.string(),
+    enabled: z.boolean()
+});
