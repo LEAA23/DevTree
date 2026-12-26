@@ -5,7 +5,7 @@ import slug from "slug";
 import User from "../models/User";
 import { comparePassword, generateJWT, hashPassword } from "../utils/auth";
 import s3Client from "../config/s3Client";
-import { Bucket$, GetObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
+import { Bucket$, DeleteObjectCommand, GetObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
 import { compressImage } from "../utils/compressImage";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 
@@ -108,11 +108,11 @@ export class AuthController {
                 if( files.file?.[0].filepath ) {
                     //Convetir un archivo persistente en un array de Buffers
                     const bufferImage = fs.readFileSync( files.file?.[0].filepath );
-                    //Comprimimos la imagen
+                    //Comprimimos la nueva imagen
                     const processedImage = await compressImage( bufferImage );
                     const key = `user/images/${ Date.now() }-${ files.file?.[0].originalFilename?.split(".")[0] }.webp`;
                     const imageUrl = `https://${process.env.AWS_DISTRIBUTION_DOMAIN_NAME}/${key}`;
-
+                    //Subimos la nueva imagen a bucket de AWS
                     await s3Client.send(
                         new PutObjectCommand({
                             Bucket: process.env.AWS_BUCKET!,
@@ -121,6 +121,16 @@ export class AuthController {
                             ContentType: "image/webp"
                         })
                     );
+
+                    //Eliminamos la antigua imagen del bucket si es que existe una
+                    if(req.user?.profileImage) {
+                        await s3Client.send(
+                            new DeleteObjectCommand({
+                                Bucket: process.env.AWS_BUCKET!,
+                                Key: req.user?.profileImage.split(process.env.AWS_DISTRIBUTION_DOMAIN_NAME! + "/")[1]
+                            })
+                        )
+                    }
 
                     //Guardamos el path de la imagen en la base de datos
                     req.user!.profileImage = imageUrl;
