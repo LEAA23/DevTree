@@ -1,6 +1,8 @@
 import { useState } from "react"
 import { social } from "../../data/social"
 import DevTreeInput from "../../components/DevTreeInput";
+import { isValidURL } from "../../utils";
+import { toast } from "react-toastify";
 
 const LinkTreeView = () => {
   const [devTreeLinks, setDevTreeLinks] = useState( social );
@@ -23,9 +25,13 @@ const LinkTreeView = () => {
   const handleEnableLink = (socialNetwork: string) => {
     const updatedLinks = devTreeLinks.map(devTreeLink => {
       if( devTreeLink.name === socialNetwork ) {
-        return {
-          ...devTreeLink,
-          enabled: !devTreeLink.enabled
+        if( isValidURL(devTreeLink.url) ) {
+          return {
+            ...devTreeLink,
+            enabled: !devTreeLink.enabled
+          }
+        } else {
+          toast.error("URL no válida");
         }
       }
       return devTreeLink;
