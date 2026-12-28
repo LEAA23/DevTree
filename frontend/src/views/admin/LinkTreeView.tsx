@@ -20,6 +20,20 @@ const LinkTreeView = () => {
     setDevTreeLinks(updatedLinks);
   }
 
+  const handleEnableLink = (socialNetwork: string) => {
+    const updatedLinks = devTreeLinks.map(devTreeLink => {
+      if( devTreeLink.name === socialNetwork ) {
+        return {
+          ...devTreeLink,
+          enabled: !devTreeLink.enabled
+        }
+      }
+      return devTreeLink;
+    });
+
+    setDevTreeLinks(updatedLinks);
+  }
+
   return (
     <>
       <div className="space-y-5">
@@ -28,6 +42,7 @@ const LinkTreeView = () => {
             key={item.name}
             item={item}
             handleURLChange={handleURLChange}
+            handleEnableLink={handleEnableLink}
           />
         ) )}
       </div>

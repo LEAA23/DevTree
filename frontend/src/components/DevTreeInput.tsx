@@ -5,9 +5,10 @@ import { classNames } from "../utils";
 type DevTreeInputProps = {
   item: DevTreeLink;
   handleURLChange: (e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>) => void;
+  handleEnableLink: (socialNetwork: string) => void;
 }
 
-const DevTreeInput = ( { item, handleURLChange } : DevTreeInputProps ) => {
+const DevTreeInput = ( { item, handleURLChange, handleEnableLink } : DevTreeInputProps ) => {
   return (
     <div className="bg-white shadow-sm p-5 flex items-center gap-3">
       <div className="w-12 aspect-square bg-cover" style={ { backgroundImage: `url('/social/icon_${item.name}.svg')` } }></div>
@@ -23,7 +24,7 @@ const DevTreeInput = ( { item, handleURLChange } : DevTreeInputProps ) => {
 
       <Switch
           checked={item.enabled}
-          onChange={() => {}}
+          onChange={() => handleEnableLink(item.name)}
           className={classNames(
               item.enabled ? 'bg-blue-500' : 'bg-gray-200',
               'relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2'
