@@ -33,6 +33,10 @@ const userSquema = new Schema({
         type: String,
         require: true,
         trim: true
+    },
+    links: {
+        type: String,
+        default: "[]"
     }
 });
 

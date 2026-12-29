@@ -55,7 +55,10 @@ export default function ProfileView() {
     }
 
     const handleUpdate = (formData : UpdateUserForm) => {
-        handleUpdateMutation.mutate( formData )
+        const user : User = queryClient.getQueryData(["user"])!;
+        user.handle = formData.handle;
+        user.description = formData.description;
+        handleUpdateMutation.mutate( user );
     }
 
     if(data) return (

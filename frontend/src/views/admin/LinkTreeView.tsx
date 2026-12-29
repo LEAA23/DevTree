@@ -3,9 +3,27 @@ import { social } from "../../data/social"
 import DevTreeInput from "../../components/DevTreeInput";
 import { isValidURL } from "../../utils";
 import { toast } from "react-toastify";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { updateUser } from "../../api/devTreeAPI";
+import type { User } from "../../types";
 
 const LinkTreeView = () => {
   const [devTreeLinks, setDevTreeLinks] = useState( social );
+
+  //Obtenemos los datos del state de user
+  const queryClient = useQueryClient();
+  const user : User = queryClient.getQueryData(["user"])!;
+
+  //Mutación para actualizar los datos del usuarion con los links que ha agregado
+  const { mutate } = useMutation({
+    mutationFn: updateUser,
+    onSuccess: (data) => {
+      toast.success(data);
+    },
+    onError: (error) => {
+      toast.error( error.message );
+    }
+  });
 
   const handleURLChange = (e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>) => {
     const updatedLinks = devTreeLinks.map(devTreeLink => {
@@ -38,6 +56,14 @@ const LinkTreeView = () => {
     });
 
     setDevTreeLinks(updatedLinks);
+
+    //Agregamos al state de user los links una vez que se habiliten las urls
+    queryClient.setQueryData(["user"], (prevData : User) => {
+      return {
+        ...prevData,
+        links: JSON.stringify(updatedLinks)
+      }
+    })
   }
 
   return (
@@ -51,6 +77,14 @@ const LinkTreeView = () => {
             handleEnableLink={handleEnableLink}
           />
         ) )}
+
+        <button
+          type="submit"
+          onClick={() => mutate(user)}
+          className="bg-cyan-400 p-2 text-lg w-full uppercase text-slate-600 rounded-lg font-bold cursor-pointer"
+        >
+          Guardar cambios
+        </button>
       </div>
     </>
   )

@@ -1,7 +1,7 @@
 import { isAxiosError } from "axios";
 import api from "../lib/axios";
 import { UploadImageFormSchema, UserSchema } from "../schemas";
-import type { UpdateUserForm } from "../types";
+import type { UpdateUserForm, User } from "../types";
 
 export const getUser = async() => {
     try {
@@ -17,7 +17,7 @@ export const getUser = async() => {
     }
 }
 
-export const updateUser = async( formData: UpdateUserForm ) => {
+export const updateUser = async( formData: User ) => {
     try {
         const { data } = await api.patch<string>("/user", formData );
         return data;

@@ -81,7 +81,7 @@ export class AuthController {
     }
 
     static updateUser = async( req: Request, res: Response ) => {
-        const { description } = req.body;
+        const { description, links } = req.body;
 
         const handle = slug(req.body.handle, "_");
         const handleExists = await User.findOne({ handle });
@@ -93,6 +93,7 @@ export class AuthController {
         try {
             req.user!.handle = handle;
             req.user!.description = description;
+            req.user!.links = links;
             await req.user!.save();
             return res.status(200).send("Actualizado correctamente");
         } catch (error) {

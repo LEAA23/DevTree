@@ -7,4 +7,5 @@ export interface UserI extends Document {
     password: string;
     description: string;
     profileImage: string;
+    links: string;
 }
