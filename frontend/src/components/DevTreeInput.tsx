@@ -1,5 +1,5 @@
 import { Switch } from "@headlessui/react";
-import type { DevTreeLink } from "../types"
+import type { DevTreeLink} from "../types"
 import { classNames } from "../utils";
 
 type DevTreeInputProps = {
@@ -9,6 +9,7 @@ type DevTreeInputProps = {
 }
 
 const DevTreeInput = ( { item, handleURLChange, handleEnableLink } : DevTreeInputProps ) => {
+
   return (
     <div className="bg-white shadow-sm p-5 flex items-center gap-3">
       <div className="w-12 aspect-square bg-cover" style={ { backgroundImage: `url('/social/icon_${item.name}.svg')` } }></div>
