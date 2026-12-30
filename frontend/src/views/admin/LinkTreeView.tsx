@@ -38,14 +38,9 @@ const LinkTreeView = () => {
     })
 
     setDevTreeLinks(updatedLinks);
-    //Agregamos al state de user los links una vez que se habiliten las urls
-    queryClient.setQueryData(["user"], (prevData : User) => {
-      return {
-        ...prevData,
-        links: JSON.stringify(updatedLinks)
-      }
-    })
   }
+
+  const links : SocialNetwork[] = JSON.parse(user.links);
 
   const handleEnableLink = (socialNetwork: string) => {
     const updatedLinks = devTreeLinks.map(devTreeLink => {
@@ -64,11 +59,24 @@ const LinkTreeView = () => {
 
     setDevTreeLinks(updatedLinks);
 
+    //Le agregamos el id a la res social seleccionada si esta habilitada para usar DragNDrop
+    let updatedItems : SocialNetwork[] = [];
+    const selectedSocialNetwork = updatedLinks.find(link => link.name === socialNetwork);
+    if(selectedSocialNetwork?.enabled) {
+      const newItem = {
+        ...selectedSocialNetwork,
+        id: links.length + 1
+      }
+      updatedItems = [...links, newItem]
+    } else {
+
+    }
+
     //Agregamos al state de user los links una vez que se habiliten las urls
     queryClient.setQueryData(["user"], (prevData : User) => {
       return {
         ...prevData,
-        links: JSON.stringify(updatedLinks)
+        links: JSON.stringify(updatedItems)
       }
     })
   }

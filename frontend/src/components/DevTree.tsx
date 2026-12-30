@@ -1,4 +1,4 @@
-import { data, Link, Outlet } from "react-router-dom"
+import { Link, Outlet } from "react-router-dom"
 import NavigationTabs from "./NavigationTabs"
 import { ToastContainer } from "react-toastify"
 import type { SocialNetwork, User } from "../types"

@@ -28,7 +28,7 @@ export const UploadImageFormSchema = z.object({
 });
 
 export const SocialNetworkSchema = z.object({
-    id: z.string(),
+    id: z.string().or( z.number() ),
     name: z.string(),
     url: z.string(),
     enabled: z.boolean()
