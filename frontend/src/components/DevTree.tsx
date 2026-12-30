@@ -1,14 +1,21 @@
-import { Link, Outlet } from "react-router-dom"
+import { data, Link, Outlet } from "react-router-dom"
 import NavigationTabs from "./NavigationTabs"
 import { ToastContainer } from "react-toastify"
-import type { User } from "../types"
+import type { SocialNetwork, User } from "../types"
+import { useEffect, useState } from "react"
+import DevTreeLink from "./DevTreeLink"
 
 type DevTreeProps = {
     user: User;
 }
 
 const DevTree = ( { user } : DevTreeProps ) => {
-  return (
+    const [enabledLinks, setEnabledLinks] = useState<SocialNetwork[]>(JSON.parse( user.links ).filter( (link: SocialNetwork) => link.enabled ));
+
+    useEffect(() => {
+        setEnabledLinks(JSON.parse( user.links ).filter( (link: SocialNetwork) => link.enabled ))
+    }, [user])
+    return (
     <>
         <header className="bg-slate-800 py-5">
             <div className="mx-auto max-w-5xl flex flex-col md:flex-row items-center md:justify-between">
@@ -50,6 +57,15 @@ const DevTree = ( { user } : DevTreeProps ) => {
                             <img src={user.profileImage} alt="Imagen de perfil" className="mx-auto max-w-62.5" />
                         }
                         <p className="text-center text-lg font-black text-white">{user.description}</p>
+
+                        <div className="mt-20 flex flex-col gap-5">
+                            {enabledLinks.map(link => (
+                                <DevTreeLink
+                                    key={link.name}
+                                    link={link}
+                                />
+                            ))}
+                        </div>
                     </div>
                 </div>
             </main>

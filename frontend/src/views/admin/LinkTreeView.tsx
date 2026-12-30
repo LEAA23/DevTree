@@ -75,7 +75,7 @@ const LinkTreeView = () => {
 
   useEffect(() => {
     const updatedData = devTreeLinks.map(item => {
-      const userLink = JSON.parse( user.links ).find( link => link.name === item.name );
+      const userLink = JSON.parse( user.links ).find( (link: SocialNetwork) => link.name === item.name );
       if(userLink) {
         return {
           ...item,
