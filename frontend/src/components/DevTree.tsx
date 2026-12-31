@@ -1,6 +1,9 @@
 import { Link, Outlet } from "react-router-dom"
 import NavigationTabs from "./NavigationTabs"
 import { ToastContainer } from "react-toastify"
+import { DndContext, closestCenter } from "@dnd-kit/core";
+import type{ DragEndEvent } from "@dnd-kit/core";
+import { SortableContext, verticalListSortingStrategy, arrayMove } from "@dnd-kit/sortable"
 import type { SocialNetwork, User } from "../types"
 import { useEffect, useState } from "react"
 import DevTreeLink from "./DevTreeLink"
@@ -15,6 +18,10 @@ const DevTree = ( { user } : DevTreeProps ) => {
     useEffect(() => {
         setEnabledLinks(JSON.parse( user.links ).filter( (link: SocialNetwork) => link.enabled ))
     }, [user])
+
+    const handleDragEnd = () => {
+
+    }
     return (
     <>
         <header className="bg-slate-800 py-5">
@@ -58,14 +65,24 @@ const DevTree = ( { user } : DevTreeProps ) => {
                         }
                         <p className="text-center text-lg font-black text-white">{user.description}</p>
 
-                        <div className="mt-20 flex flex-col gap-5">
-                            {enabledLinks.map(link => (
-                                <DevTreeLink
-                                    key={link.name}
-                                    link={link}
-                                />
-                            ))}
-                        </div>
+                        <DndContext
+                            collisionDetection={closestCenter}
+                            onDragEnd={handleDragEnd}
+                        >
+                            <div className="mt-20 flex flex-col gap-5">
+                                <SortableContext
+                                    items={enabledLinks}
+                                    strategy={verticalListSortingStrategy}
+                                >
+                                    {enabledLinks.map(link => (
+                                        <DevTreeLink
+                                            key={link.name}
+                                            link={link}
+                                        />
+                                    ))}
+                                </SortableContext>
+                            </div>
+                        </DndContext>
                     </div>
                 </div>
             </main>
