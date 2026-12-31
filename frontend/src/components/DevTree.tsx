@@ -19,8 +19,15 @@ const DevTree = ( { user } : DevTreeProps ) => {
         setEnabledLinks(JSON.parse( user.links ).filter( (link: SocialNetwork) => link.enabled ))
     }, [user])
 
-    const handleDragEnd = () => {
+    const handleDragEnd = (e: DragEndEvent) => {
+        const { active, over } = e;
 
+        if(over && over.id) {
+            const prevIndex = enabledLinks.findIndex(link => link.id === active.id);
+            const newIndex = enabledLinks.findIndex(link => link.id === over.id);
+            const order = arrayMove(enabledLinks, prevIndex, newIndex);
+            setEnabledLinks(order);
+        }
     }
     return (
     <>
