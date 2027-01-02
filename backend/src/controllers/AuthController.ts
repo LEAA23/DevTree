@@ -150,7 +150,7 @@ export class AuthController {
 
     static getUserByHandle = async( req: Request, res: Response ) => {
         try {
-            const userExists = await User.findOne({ handle: req.params.handle });
+            const userExists = await User.findOne({ handle: req.params.handle }).select("-_id -__v -email -password");
             if(!userExists) {
                 const error = new Error("El usuario no existe");
                 return res.status(404).json( { error: error.message } );
