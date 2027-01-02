@@ -39,6 +39,10 @@ router.patch("/user",
 router.post("/user/image", 
     isAuth,
     AuthController.uploadImage
-)
+);
+
+router.get("/:handle",
+    AuthController.getUserByHandle
+);
 
 export default router;

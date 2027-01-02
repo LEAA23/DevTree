@@ -147,4 +147,18 @@ export class AuthController {
             return res.status(500).json( { error: "Error interno del servidor" } );
         }
     }
+
+    static getUserByHandle = async( req: Request, res: Response ) => {
+        try {
+            const userExists = await User.findOne({ handle: req.params.handle });
+            if(!userExists) {
+                const error = new Error("El usuario no existe");
+                return res.status(404).json( { error: error.message } );
+            }
+
+            return res.status(200).json( { user: userExists } );
+        } catch (error) {
+            return res.status(500).json( { error: "Error interno del servidor" } );
+        }
+    }
 }
