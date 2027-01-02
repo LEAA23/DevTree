@@ -7,6 +7,7 @@ import { SortableContext, verticalListSortingStrategy, arrayMove } from "@dnd-ki
 import type { SocialNetwork, User } from "../types"
 import { useEffect, useState } from "react"
 import DevTreeLink from "./DevTreeLink"
+import { useQueryClient } from "@tanstack/react-query";
 
 type DevTreeProps = {
     user: User;
@@ -17,8 +18,9 @@ const DevTree = ( { user } : DevTreeProps ) => {
 
     useEffect(() => {
         setEnabledLinks(JSON.parse( user.links ).filter( (link: SocialNetwork) => link.enabled ))
-    }, [user])
+    }, [user]);
 
+    const queryClient = useQueryClient();
     const handleDragEnd = (e: DragEndEvent) => {
         const { active, over } = e;
 
@@ -27,6 +29,16 @@ const DevTree = ( { user } : DevTreeProps ) => {
             const newIndex = enabledLinks.findIndex(link => link.id === over.id);
             const order = arrayMove(enabledLinks, prevIndex, newIndex);
             setEnabledLinks(order);
+
+            const disabledLinks : SocialNetwork[] = JSON.parse(user.links).filter((item: SocialNetwork) => !item.enabled);
+            const links = order.concat(disabledLinks);
+            queryClient.setQueryData(["user"], (prevData: User) => {
+                return {
+                    ...prevData,
+                    links: JSON.stringify(links)
+                }
+            })
+
         }
     }
     return (
