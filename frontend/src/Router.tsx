@@ -11,6 +11,9 @@ const RegisterPage = lazy(() => import("./views/auth/RegisterView"));
 const LinkTreePage = lazy(() => import("./views/admin/LinkTreeView"));
 const ProfilePage = lazy(() => import("./views/admin/ProfileView"));
 
+//PUBLIC ROUTES
+const HandlePage = lazy( () => import("./views/HandleView") );
+
 
 const Router = () => {
     return (
@@ -23,6 +26,10 @@ const Router = () => {
                 <Route path="/admin" element={ <AppLayout/> }>
                     <Route index element={ <Suspense fallback="Cargando..."> <LinkTreePage/> </Suspense> } />
                     <Route path="profile" element={ <Suspense fallback="Cragado..."> <ProfilePage/> </Suspense> }/>
+                </Route>
+
+                <Route path="/:handle" element={<AuthLayout/>}>
+                    <Route index element={ <Suspense fallback={"cargando"}> <HandlePage/> </Suspense> } />
                 </Route>
             </Routes>
         </BrowserRouter>

@@ -66,7 +66,7 @@ const DevTree = ( { user } : DevTreeProps ) => {
                     
                     <Link 
                         className="font-bold text-right text-slate-800 text-2xl"
-                        to={''}
+                        to={`/${user.handle}`}
                         target="_blank"
                         rel="noreferrer noopener"
                     >Visitar Mi Perfil: /{user.handle}</Link>
